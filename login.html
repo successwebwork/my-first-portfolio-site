@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log In — Verdura</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C9 6 4 11 4 19a12 12 0 0 0 24 0C28 11 23 6 16 2Z' fill='%230C3B34'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap page-head">
+  <span class="eyebrow">Account</span>
+  <h1>Log in</h1>
+  <p class="lead">Manage your subscription, delivery address, and billing.</p>
+</div>
+<section style="padding-top:16px"><div class="wrap auth-wrap">
+  <div class="demo-note"><b>Local simulation:</b> accounts are stored only in this browser to demonstrate the Level 2 account experience. Production would use a managed auth provider (Supabase/Clerk) and Stripe's Customer Portal. Please do not use a real password.</div>
+  <div class="form-card">
+    <div class="ok-msg" id="alreadyIn" style="margin:0 0 16px">You are already logged in. <a href="account.html">Go to your account</a> or <a href="#" id="signOutInline">log out</a>.</div>
+    <form id="loginForm">
+      <div class="field"><label for="liEmail">Email address</label><input id="liEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="liPass">Password</label><input id="liPass" type="password" required autocomplete="current-password" placeholder="Your password"></div>
+      <div class="form-error" id="loginErr"></div>
+      <button class="btn" type="submit" style="width:100%">Log in</button>
+    </form>
+    <div class="ok-msg" id="loginOk"></div>
+    <p style="margin-top:16px"><a href="#" id="forgotLink">Forgot your password?</a></p>
+    <div id="resetWrap" style="display:none">
+      <form id="resetForm" style="border-top:1px solid var(--line);padding-top:16px">
+        <div class="field"><label for="rsEmail">Account email</label><input id="rsEmail" type="email" required></div>
+        <div class="field"><label for="rsPass">New password (min. 8 characters)</label><input id="rsPass" type="password" required minlength="8"></div>
+        <button class="btn ghost small" type="submit">Reset password (simulation)</button>
+        <p style="font-size:.85rem;color:var(--ink-soft)">Production sends a secure reset link by email; this demo applies the new password directly.</p>
+      </form>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--line);margin:24px 0">
+    <button class="btn ghost" id="seedDemoBtn" style="width:100%">Load demo account (Sprout subscriber)</button>
+    <p style="font-size:.88rem;color:var(--ink-soft);text-align:center">Demo credentials if logging in manually: <b>demo@verdura.co</b> / <b>demo1234</b></p>
+    <p style="text-align:center;margin-bottom:0">New to Verdura? <a href="signup.html"><b>Sign up</b></a></p>
+  </div>
+</div></section>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="accounts.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Plans &amp; Gift Boxes — Verdura</title>
+<meta name="description" content="Compare Verdura's three houseplant subscription tiers — Seedling, Sprout and Canopy — plus one-off gift boxes. Pause or cancel anytime.">
+<link rel="canonical" href="https://verdura.co/shop.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C9 6 4 11 4 19a12 12 0 0 0 24 0C28 11 23 6 16 2Z' fill='%230C3B34'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","itemListElement":[
+{"@type":"Product","name":"Seedling — Verdura Plant Subscription","offers":{"@type":"Offer","price":"29","priceCurrency":"USD","availability":"https://schema.org/InStock"}},
+{"@type":"Product","name":"Sprout — Verdura Plant Subscription","offers":{"@type":"Offer","price":"49","priceCurrency":"USD","availability":"https://schema.org/InStock"}},
+{"@type":"Product","name":"Canopy — Verdura Plant Subscription","offers":{"@type":"Offer","price":"89","priceCurrency":"USD","availability":"https://schema.org/InStock"}}]}
+</script>
+</head>
+<body>
+<div class="wrap page-head">
+  <span class="eyebrow">Shop Verdura</span>
+  <h1>Subscription plans and <span class="hl">gift boxes</span></h1>
+  <p class="lead">Compare our three monthly plans. Every box includes a plant matched to your quiz results, with the soil, fertilizer, pot, and care guide it needs.</p>
+  <div class="toggle" role="group" aria-label="Billing period">
+    <button data-billing="monthly" class="active" onclick="setBilling('monthly')">Monthly</button>
+    <button data-billing="prepaid" onclick="setBilling('prepaid')">3 months · save 10%</button>
+  </div>
+</div>
+<section style="padding-top:20px"><div class="wrap">
+  <div class="price-grid js-plans"></div>
+  <div class="center" style="margin-top:34px;background:var(--sage-soft);border-radius:20px;padding:30px">
+    <h3><span class='ic i-think' aria-hidden='true'></span> Not sure which plan to choose?</h3>
+    <p style="color:var(--ink-soft)">Your light conditions, pets, and schedule determine which plants will do well. The quiz uses these to recommend a plan.</p>
+    <a class="btn" href="quiz.html">Take the Plant Quiz →</a>
+  </div>
+</div></section>
+<section style="background:var(--cream2)"><div class="wrap">
+  <span class="eyebrow">One-off gifts</span>
+  <h2>One-time gift boxes</h2>
+  <p class="lead" style="max-width:640px">Suitable for housewarmings, new jobs, and birthdays. Each gift box includes a handwritten note, and gift subscriptions do not renew automatically.</p>
+  <div class="gift-grid js-gifts"></div>
+</div></section>
+<section><div class="wrap split">
+  <figure class="rounded" style="margin:0"><img src="images/box.jpg" alt="What's inside a Verdura box" loading="lazy"></figure>
+  <div><h2>Every box, every month</h2>
+    <p><span class='ic i-potplant' aria-hidden='true'></span> A nursery-grown plant, hand-checked before shipping<br><span class='ic i-soil' aria-hidden='true'></span> Verdura soil blend, mixed for that plant's roots<br><span class='ic i-bottle' aria-hidden='true'></span> Seasonal fertilizer in the right dose<br><span class='ic i-vase' aria-hidden='true'></span> A decorative pot with drainage<br><span class='ic i-bookopen' aria-hidden='true'></span> A personalized care guide based on your quiz<br><span class='ic i-sprout' aria-hidden='true'></span> Our 60-day replacement guarantee</p>
+    <p style="color:var(--ink-soft)">Questions about shipping, pausing or cancelling? <a href="faq.html">The FAQ has you covered →</a></p></div>
+</div></section>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="accounts.js"></script>
+</body>
+</html>

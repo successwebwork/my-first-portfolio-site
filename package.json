@@ -1,0 +1,13 @@
+{
+  "name": "verdura-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verdura — subscription houseplant site (static + Vercel serverless Stripe)",
+  "scripts": {
+    "build": "node build-plants.js",
+    "dev": "python3 -m http.server 3000 --bind 0.0.0.0"
+  },
+  "dependencies": {
+    "stripe": "^16.0.0"
+  }
+}

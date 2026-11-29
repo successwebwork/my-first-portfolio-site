@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us — Verdura</title>
+<meta name="description" content="Get in touch with the Verdura team. Questions, plant emergencies, wholesale and press. We reply within one business day.">
+<link rel="canonical" href="https://verdura.co/contact.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C9 6 4 11 4 19a12 12 0 0 0 24 0C28 11 23 6 16 2Z' fill='%230C3B34'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap page-head">
+  <span class="eyebrow">Contact</span>
+  <h1>Contact us</h1>
+  <p class="lead">Questions about an order, your subscription, or a plant? Use the form below or contact us by email.</p>
+</div>
+<section style="padding-top:16px"><div class="wrap split" style="align-items:start">
+  <div>
+    <h3 style="font-size:1.6rem">Email and social media</h3>
+    <p><span class='ic i-mailheart' aria-hidden='true'></span> <b>hello@verdura.co</b> — general inquiries<br><span class='ic i-alert' aria-hidden='true'></span> <b>help@verdura.co</b> — plant care support (please attach a photo)<br><span class='ic i-news' aria-hidden='true'></span> <b>press@verdura.co</b> — media &amp; partnerships</p>
+    <p><span class='ic i-camera' aria-hidden='true'></span> <a href="#">Instagram</a> · <span class='ic i-music' aria-hidden='true'></span> <a href="#">TikTok</a> · <span class='ic i-pin' aria-hidden='true'></span> <a href="#">Pinterest</a></p>
+    <figure class="rounded" style="margin:26px 0 0"><img src="images/greenhouse.jpg" alt="Verdura partner greenhouse" loading="lazy"></figure>
+    <p style="color:var(--ink-soft);font-size:.92rem;margin-top:10px">Verdura's partner greenhouse, where orders are prepared for shipping.</p>
+  </div>
+  <div class="form-card">
+    <h3 style="font-size:1.6rem">Send us a message</h3>
+    <form id="contactForm">
+      <div class="field"><label for="cName">Your name</label><input id="cName" name="name" required placeholder="Jane Doe"></div>
+      <div class="field"><label for="cEmail">Email</label><input id="cEmail" name="email" type="email" required placeholder="you@example.com"></div>
+      <div class="field"><label for="cTopic">What's this about?</label>
+        <select id="cTopic" name="topic"><option>Plant care emergency</option><option>My subscription or order</option><option>Gifting</option><option>Wholesale / offices</option><option>Press</option><option>General inquiry</option></select></div>
+      <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" rows="5" required placeholder="Tell us everything. If it's a plant emergency: what plant, what changed, when did it start?"></textarea></div>
+      <div class="field"><label>Attach a photo (optional)</label>
+        <div class="upload" id="uploadZone" tabindex="0" role="button" aria-label="Attach photos of your plant">
+          <p style="margin:0;font-size:1.7rem"><span class='ic i-camera' aria-hidden='true'></span><span class='ic i-leaf' aria-hidden='true'></span></p>
+          <p style="margin:4px 0 0"><b>Tap to attach</b> or drag photos here</p>
+          <p style="margin:0;font-size:.85rem;color:var(--ink-soft)">Up to 3 photos, 10MB each. For plant problems, include a close-up of the affected leaves.</p>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+        <input id="cFiles" name="photos" type="file" accept="image/*" multiple hidden>
+      </div>
+      <button class="btn" type="submit" style="width:100%">Send message →</button>
+      <div class="ok-msg" id="contactOk"><span class='ic i-leaf' aria-hidden='true'></span> Message received. Our team will reply within one business day.</div>
+    </form>
+    <p style="font-size:.85rem;color:var(--ink-soft);margin-top:14px">For common problems such as yellowing leaves, see <a href="faq.html">Plant Care Emergencies</a> in the FAQ.</p>
+  </div>
+</div></section>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="accounts.js"></script>
+</body>
+</html>

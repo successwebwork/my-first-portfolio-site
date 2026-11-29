@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Confirmed — Verdura</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C9 6 4 11 4 19a12 12 0 0 0 24 0C28 11 23 6 16 2Z' fill='%230C3B34'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section class="center"><div class="wrap" style="max-width:640px">
+  <p style="font-size:3.6rem;margin:0"><span class='ic i-party' aria-hidden='true'></span><span class='ic i-potplant' aria-hidden='true'></span></p>
+  <h1>Order confirmed</h1>
+  <p class="lead">Payment confirmed. Your first Verdura box ships within 2–3 business days, and a receipt from Stripe is on its way to your inbox.</p>
+  <p style="color:var(--ink-soft)">While you wait, you can <a href="library.html">browse the Plant Library</a> for care information about your new plant.</p>
+  <p style="color:var(--ink-soft);font-size:.92rem">Manage, pause or cancel your subscription anytime via the link in your email receipts.</p>
+  <a class="btn" href="library.html">Explore the Plant Library</a>
+  <div id="accountCta" style="margin-top:22px"></div>
+</div></section>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="accounts.js"></script>
+<script>
+  /* Purchase completed on Stripe — clear the local cart */
+  localStorage.removeItem("vd_cart");
+  document.addEventListener("DOMContentLoaded", () => {
+    const c = document.getElementById("cartCount"); if (c) c.textContent = "0";
+    if (window.track) track("purchase_completed", { session: new URLSearchParams(location.search).get("session_id") || "unknown" });
+  });
+</script>
+</body>
+</html>

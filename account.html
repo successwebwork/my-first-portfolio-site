@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account — Verdura</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C9 6 4 11 4 19a12 12 0 0 0 24 0C28 11 23 6 16 2Z' fill='%230C3B34'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap account-head">
+  <span class="eyebrow">Account</span>
+  <h1>My account</h1>
+  <p class="lead">Manage your subscriptions, delivery address, billing, and plant profile.</p>
+</div>
+<section class="account-section"><div class="wrap">
+  <div class="demo-note account-demo"><b>Local simulation:</b> data on this page is stored in your browser (localStorage) to demonstrate the account experience. In production, identity is handled by a managed auth provider, subscription data is mirrored from Stripe webhooks, and “Manage billing” opens Stripe's secure Customer Portal.</div>
+  <div id="acctRoot"><p>Loading your account…</p></div>
+</div></section>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="accounts.js"></script>
+</body>
+</html>

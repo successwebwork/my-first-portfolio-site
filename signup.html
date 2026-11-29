@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up — Verdura</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2C9 6 4 11 4 19a12 12 0 0 0 24 0C28 11 23 6 16 2Z' fill='%230C3B34'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap page-head">
+  <span class="eyebrow">Account</span>
+  <h1>Sign up</h1>
+  <p class="lead">Pause, skip, or cancel your subscription, update your address and payment method, and view your invoices.</p>
+</div>
+<section style="padding-top:16px"><div class="wrap auth-wrap">
+  <div class="demo-note"><b>Local simulation:</b> this account is stored only in this browser. If you previously checked out as a guest, sign up with the same email address and your subscription will be linked automatically.</div>
+  <div class="form-card">
+    <form id="signupForm">
+      <div class="field"><label for="suName">Full name</label><input id="suName" required autocomplete="name" placeholder="Jane Doe"></div>
+      <div class="field"><label for="suEmail">Email address</label><input id="suEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="suPass">Password</label><input id="suPass" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
+      <div class="form-error" id="signupErr"></div>
+      <button class="btn" type="submit" style="width:100%">Sign up</button>
+      <p style="font-size:.85rem;color:var(--ink-soft)">By creating an account you agree to Verdura's <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+    </form>
+    <p style="text-align:center;margin-bottom:0">Already have an account? <a href="login.html"><b>Log in</b></a></p>
+  </div>
+</div></section>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="accounts.js"></script>
+</body>
+</html>
