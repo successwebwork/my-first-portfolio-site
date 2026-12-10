@@ -48,7 +48,7 @@ function chrome(){
   menuButton.onclick = ()=> setMenuOpen(!menu.classList.contains("open"));
   document.addEventListener("keydown", e=>{ if(e.key==="Escape" && menu.classList.contains("open")){ setMenuOpen(false); menuButton.focus(); } });
   document.addEventListener("click", e=>{ if(menu.classList.contains("open") && !menu.contains(e.target) && !menuButton.contains(e.target)) setMenuOpen(false); });
-  window.addEventListener("resize", ()=>{ if(window.innerWidth > 1100 && menu.classList.contains("open")) setMenuOpen(false); });
+  window.addEventListener("resize", ()=>{ if(window.innerWidth > 840 && menu.classList.contains("open")) setMenuOpen(false); });
   refreshAuthNav();
 
   const footer = document.createElement("footer");
