@@ -50,23 +50,72 @@ nav.links a:hover,nav.links a[aria-current="page"]{color:var(--clay)}
 .cart-btn:hover{background:var(--forest2)}
 .cart-count{position:absolute;top:-7px;right:-7px;background:var(--clay);color:#fff;width:21px;height:21px;border-radius:50%;font-size:.72rem;display:flex;align-items:center;justify-content:center}
 .burger{display:none;align-self:center;min-height:42px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--forest);line-height:1}
-@media(max-width:840px){
-  nav.links{display:none;align-items:stretch;min-height:0;position:absolute;top:100%;left:0;right:0;background:var(--cream);flex-direction:column;padding:16px 20px 22px;border-bottom:1px solid var(--line);gap:14px}
+.nav-quiz-short{display:none}
+@media(max-width:1100px){
+  .nav{gap:8px}
+  nav.links{display:none;align-items:stretch;min-height:0;position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 72px);overflow-y:auto;background:var(--cream);flex-direction:column;padding:12px 20px 20px;border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm);gap:2px}
   nav.links.open{display:flex}
-  .burger{display:block}
-  section{padding:52px 0}
+  nav.links>a{justify-content:flex-start;padding:0 8px}
+  .nav-actions{margin-left:auto}
+  .nav-actions .burger{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;padding:0}
+}
+@media(max-width:840px){section{padding:52px 0}}
+@media(max-width:560px){
+  h1{overflow-wrap:anywhere}
+  .nav{padding:10px 12px;min-height:64px}
+  .nav .logo{font-size:1.3rem;gap:5px;white-space:nowrap;flex:none}
+  .nav .logo svg{width:26px;height:26px}
+  .nav-actions{gap:4px}
+  .nav-quiz-full,.cart-label{display:none}
+  .nav-quiz-short{display:inline}
+  .nav-actions>.nav-quiz{padding:.55em .75em;font-size:.83rem;white-space:nowrap}
+  .nav-actions .cart-btn{width:42px;height:42px;flex:none;padding:0;font-size:1.05rem}
+  nav.links{max-height:calc(100dvh - 64px)}
 }
 /* hero */
 .hero{padding:56px 0 80px;position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero-image{position:relative;min-width:0}
+.hero-badge-shipping{bottom:26px;left:-14px}
+.hero-badge-guide{top:22px;right:-8px}
 .arch{overflow:hidden;border-radius:999px 999px var(--radius) var(--radius);box-shadow:var(--shadow)}
 .arch img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/4.6}
 .hero-badge{position:absolute;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px 18px;font-weight:700;font-size:.9rem;color:var(--forest);display:flex;gap:9px;align-items:center}
 .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.hero-quiz-mobile{display:none}
 .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--ink-soft);font-size:.92rem;font-weight:600}
 .trust span{display:flex;gap:7px;align-items:center}
 .stars{color:var(--gold);letter-spacing:.12em}
-@media(max-width:840px){.hero-grid{grid-template-columns:1fr}.arch img{aspect-ratio:4/3.2}}
+@media(max-width:840px){
+  .hero{padding:16px 0 38px}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:20px;align-items:stretch}
+  .hero-copy{display:contents}
+  .hero-image{grid-area:1 / 1;min-width:0;align-self:stretch}
+  .hero-image .arch{position:absolute;inset:0;background:var(--forest);border-radius:24px;box-shadow:var(--shadow)}
+  .hero-image .arch img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;opacity:1}
+  .hero-image .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(150deg,rgba(5,35,27,.86),rgba(7,39,29,.72) 58%,rgba(8,39,29,.80))}
+  .hero-badges{display:none}
+  .hero-main{grid-area:1 / 1;position:relative;z-index:1;align-self:center;min-width:0;max-width:620px;padding:42px 28px 34px;color:#fff}
+  .hero-main .eyebrow{color:#d5edb4;font-size:.65rem;letter-spacing:.1em}
+  .hero-main h1{color:#fff;font-size:clamp(2.35rem,7vw,3.6rem);line-height:1.07;margin:16px 0 18px;overflow-wrap:normal}
+  .hero-main h1 .hl{background:linear-gradient(transparent 63%,rgba(188,222,140,.30) 63%)}
+  .hero-main .lead{color:#f2f7ed;font-size:1rem;line-height:1.6;margin:0 0 24px}
+  .hero-main .hero-cta{gap:9px;margin:0;align-items:center}
+  .hero-main .hero-cta .btn:not(.ghost){background:#d3eca9;color:var(--forest2);box-shadow:none}
+  .hero-main .hero-cta .btn:not(.ghost):hover{background:#e1f5bf;color:var(--forest2)}
+  .hero-main .hero-cta .btn.ghost{border-color:rgba(255,255,255,.72);color:#fff}
+  .hero-main .hero-cta .btn.ghost:hover{background:#fff;color:var(--forest)}
+  .hero .trust{margin:0;gap:10px 18px;font-size:.82rem;line-height:1.4}
+  .hero .trust>span{align-items:center}
+}
+@media(max-width:480px){
+  .hero-main{padding:36px 24px 30px}
+  .hero-quiz-full{display:none}
+  .hero-quiz-mobile{display:inline}
+  .hero-main .hero-cta{display:grid;grid-template-columns:1fr}
+  .hero-main .hero-cta .btn{width:100%;padding:.72em 1em;font-size:.92rem}
+  .hero .trust{display:grid;grid-template-columns:1fr;gap:8px;padding:0 4px}
+}
 /* organic wave divider */
 .wave{display:block;width:100%;height:56px;margin-bottom:-1px}
 /* steps */
@@ -211,6 +260,7 @@ footer a:hover{color:#fff}
 .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:var(--cream);z-index:96;transform:translateX(105%);transition:.35s;display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.2)}
 .drawer.show{transform:none}
 .drawer header{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.drawer header .burger{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0}
 .cart-items{flex:1;overflow:auto;padding:18px 24px}
 .cart-item{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .cart-item small{color:var(--ink-soft);display:block}
@@ -454,3 +504,6 @@ table.inv td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:
 .login-card{position:relative}
 .modal-x{position:absolute;top:12px;right:16px;background:none;border:none;font-size:1.45rem;cursor:pointer;color:var(--ink-soft);line-height:1}
 .modal-x:hover{color:var(--forest)}
+
+/* Keep centered page headings inside narrow mobile viewports. */
+@media(max-width:560px){.page-head{padding-left:20px;padding-right:20px}}

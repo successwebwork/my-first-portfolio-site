@@ -33,13 +33,22 @@ function chrome(){
     <a class="logo" href="${ROOT}index.html" aria-label="Verdura home">${leafSVG}Verdura</a>
     <nav class="links" id="navLinks" aria-label="Main">${NAV.map(([h,l])=>`<a href="${ROOT}${h}" ${h===page?'aria-current="page"':""}>${l}</a>`).join("")}</nav>
     <div class="nav-actions">
-      <a class="btn small" href="${ROOT}quiz.html">Take the Quiz</a>
+      <a class="btn small nav-quiz" href="${ROOT}quiz.html" aria-label="Take the Quiz"><span class="nav-quiz-full">Take the Quiz</span><span class="nav-quiz-short" aria-hidden="true">Quiz</span></a>
       <button class="acct-icon" id="authIconBtn" type="button" aria-label="Log in"><span class="ic i-user" aria-hidden="true"></span></button>
-      <button class="cart-btn" id="cartBtn" aria-label="Open cart"><span class='ic i-cart' aria-hidden='true'></span> Cart <span class="cart-count" id="cartCount">0</span></button>
-      <button class="burger" id="burger" aria-label="Toggle menu"><span class='ic i-menu' aria-hidden='true'></span></button>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart"><span class='ic i-cart' aria-hidden='true'></span> <span class="cart-label">Cart</span> <span class="cart-count" id="cartCount">0</span></button>
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false"><span class='ic i-menu' aria-hidden='true'></span></button>
     </div></div>`;
   document.body.prepend(header);
-  $("#burger").onclick = ()=> $("#navLinks").classList.toggle("open");
+  const menuButton = $("#burger"), menu = $("#navLinks");
+  function setMenuOpen(open){
+    menu.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  menuButton.onclick = ()=> setMenuOpen(!menu.classList.contains("open"));
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape" && menu.classList.contains("open")){ setMenuOpen(false); menuButton.focus(); } });
+  document.addEventListener("click", e=>{ if(menu.classList.contains("open") && !menu.contains(e.target) && !menuButton.contains(e.target)) setMenuOpen(false); });
+  window.addEventListener("resize", ()=>{ if(window.innerWidth > 1100 && menu.classList.contains("open")) setMenuOpen(false); });
   refreshAuthNav();
 
   const footer = document.createElement("footer");
