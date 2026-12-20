@@ -518,3 +518,6 @@ table.inv td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:
 
 /* Keep centered page headings inside narrow mobile viewports. */
 @media(max-width:560px){.page-head{padding-left:20px;padding-right:20px}}
+
+/* Account dashboard sections sit within the page grid, not full-page section spacing. */
+.acct-grid > .acct-column{padding:0}

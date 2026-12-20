@@ -1,3 +1,5 @@
+> **Test-build update:** Main sign-up/login/profile now use Supabase; checkout is demo-only and the Vercel checkout scaffold is disabled. Subscription and billing integration is unfinished. See `ACCOUNTS.md` for current status. Older notes below may describe the prior simulation.
+
 # Verdura — Build Handover Notes
 
 ## What's built (all working in the preview)

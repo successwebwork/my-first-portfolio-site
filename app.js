@@ -101,14 +101,13 @@ function chrome(){
     <button class="modal-x" id="loginModalX" type="button" aria-label="Close log in">×</button>
     <span class="eyebrow">Account</span>
     <h3 style="font-size:1.7rem;margin-top:6px">Log in</h3>
-    <p style="color:var(--ink-soft)">Log in to manage your subscription, address, and billing. Local simulation — accounts exist only in this browser.</p>
+    <p style="color:var(--ink-soft)">Log in to access your account. Subscription and billing controls are still being connected.</p>
     <form id="directLoginForm">
       <div class="field"><label for="dlEmail">Email address</label><input id="dlEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div>
       <div class="field"><label for="dlPass">Password</label><input id="dlPass" type="password" required autocomplete="current-password" placeholder="Your password"></div>
       <div class="form-error" id="dlErr"></div>
       <button class="btn" type="submit" style="width:100%">Log in</button>
     </form>
-    <button class="btn ghost small" id="dlDemoBtn" type="button" style="width:100%;margin-top:10px">Load demo account</button>
     <p style="margin:16px 0 0;font-size:.95rem">New to Verdura? <a href="${ROOT}signup.html"><b>Sign up</b></a><br>
     <a href="${ROOT}login.html">Forgot password / open full log in page</a></p>
   </div></div>
@@ -143,10 +142,6 @@ function chrome(){
       if (location.pathname.endsWith("login.html") || location.pathname.endsWith("signup.html")) location.href = ROOT + "account.html";
     } catch (ex) { if (err) { err.textContent = ex.message; err.style.display = "block"; } }
   });
-  $("#dlDemoBtn")?.addEventListener("click", async ()=>{
-    if (!window.VerduraAuth) { location.href = ROOT + "login.html"; return; }
-    await VerduraAuth.seedDemo(); closeLoginModal(); refreshAuthNav(); if (!resumeCheckoutIfReady()) location.href = ROOT + "account.html";
-  });
   $("#popX").onclick = ()=>{ $("#popup").classList.remove("show"); localStorage.setItem("vd_pop","dismissed"); };
   $$(".js-lead-form").forEach(f=> f.addEventListener("submit", leadSubmit));
   schedulePopup();
@@ -154,7 +149,7 @@ function chrome(){
   resumeCheckoutIfReady();
 }
 let toastTimer;
-function toast(msg){ const t=$("#toast"); if(!t) return; t.innerHTML=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2600); }
+function toast(msg){ const t=$("#toast"); if(!t) return; t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),2600); }
 
 /* ---------- Email capture (Klaviyo-ready stub) ---------- */
 async function leadSubmit(e){
@@ -224,7 +219,7 @@ function closeCart(){ $("#drawer").classList.remove("show"); $("#overlay").class
 const CHECKOUT_INTENT_KEY = "vd_checkout_intent";
 let checkoutAfterLogin = false;
 function currentCheckoutUser(){
-  try { return window.VerduraAuth?.currentUser?.() || JSON.parse(localStorage.getItem("vd_session") || "null"); }
+  try { return window.VerduraAuth?.currentUser?.() || null; }
   catch (_) { return null; }
 }
 function cartRequiresAccount(){ return cart.some(c=>c.type==="subscription"); }
@@ -258,7 +253,7 @@ function openSubscriptionAccountGate(){
   $("#payCard").innerHTML = `
     <span class="eyebrow">Account required</span>
     <h3 class="checkout-title">Log in to start your subscription</h3>
-    <p class="checkout-copy">Your cart contains a recurring subscription. An account keeps your deliveries, delivery address, billing, invoices, and pause/skip controls in one place.</p>
+    <p class="checkout-copy">Your cart contains a recurring subscription. Log in or sign up to continue to the checkout demonstration.</p>
     <div class="checkout-summary" aria-label="Cart summary">
       ${cart.map(c=>`<div class="checkout-row"><span>${esc(c.name)} <small>· ${esc(c.variant||"")} × ${c.qty}</small></span><b>${money(c.price*c.qty)}</b></div>`).join("")}
       ${promo?`<div class="checkout-row checkout-discount"><span>WELCOME10</span><b>−${money(t.disc)}</b></div>`:""}
@@ -269,7 +264,7 @@ function openSubscriptionAccountGate(){
       <a class="btn ghost" id="gateSignupBtn" href="${ROOT}signup.html">Sign up</a>
     </div>
     <button class="btn ghost small checkout-keep" type="button" onclick="closeCheckout()">Keep browsing</button>
-    <p class="checkout-note">One-time gift boxes can still be purchased as a guest when no recurring subscription is in the cart.</p>`;
+    <p class="checkout-note">One-time gift boxes can use the guest checkout demonstration. Payments and fulfillment are not active.</p>`;
   $("#payModal").classList.add("show");
   $("#gateLoginBtn")?.addEventListener("click", ()=>{ closeCheckout(); openLoginModal(); });
   $("#gateSignupBtn")?.addEventListener("click", rememberCheckoutReturn);
@@ -278,24 +273,11 @@ window.openSubscriptionAccountGate = openSubscriptionAccountGate;
 window.resumeCheckoutIfReady = resumeCheckoutIfReady;
 async function startCheckout(){
   if(!cart.length) return;
+  if (window.VerduraAuth) await window.VerduraAuth.ready;
   const user = currentCheckoutUser();
   if(cartRequiresAccount() && !user){ openSubscriptionAccountGate(); return; }
-  toast("Redirecting to secure checkout…");
-  try {
-    localStorage.setItem("vd_pending_order", JSON.stringify({ items: cart, email: user?.email || null, at: new Date().toISOString() }));
-  } catch (_) {}
-  try{
-    const r = await fetch("/api/create-checkout-session", {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({
-        items: cart.map(c=>({id:c.id, qty:c.qty, billing:c.billing || (c.type==="subscription" ? "monthly" : undefined)})),
-        accountEmail: user?.email || undefined
-      })});
-    if(r.ok){ const d = await r.json(); if(d.url){ track("begin_checkout",{value:cartTotals().total, via:"stripe"}); location.href = d.url; return; } }
-    throw new Error("no session");
-  }catch(_){
-    /* Static preview has no serverless runtime — fall back to the demo checkout */
-    openDemoCheckout();
-  }
+  // No live payment endpoint is enabled in this account-integration stage.
+  openDemoCheckout();
 }
 window.startCheckout = startCheckout;
 function openDemoCheckout(){
@@ -305,37 +287,34 @@ function openDemoCheckout(){
   closeCart(); track("begin_checkout", {value: cartTotals().total});
   const t=cartTotals();
   const identity = user
-    ? `<div class="checkout-account"><span class="ic i-user" aria-hidden="true"></span><span>Checking out as <b>${esc(user.email)}</b><br><small>Receipts and subscription updates will use your account email.</small></span></div>`
-    : `<div class="field"><label for="payEmail">Email for receipt and delivery updates</label><input id="payEmail" type="email" required autocomplete="email" placeholder="you@example.com"><p class="checkout-field-note">Guest checkout is available for one-time gift orders.</p></div>`;
+    ? `<div class="checkout-account"><span class="ic i-user" aria-hidden="true"></span><span>Checking out as <b>${esc(user.email)}</b><br><small>This demonstration uses your account email. No receipt is sent.</small></span></div>`
+    : `<div class="field"><label for="payEmail">Email (demonstration only)</label><input id="payEmail" type="email" required autocomplete="email" placeholder="you@example.com"><p class="checkout-field-note">Guest demonstration only. No receipt or delivery updates will be sent.</p></div>`;
   $("#payCard").innerHTML = `
     <h3 style="font-size:1.7rem">Checkout</h3>
-    <div class="demo-note"><span class='ic i-flask' aria-hidden='true'></span> <b>Static-preview fallback:</b> the Stripe serverless endpoint is not reachable in this preview, so this demo form stands in. On Vercel, checkout redirects to Stripe Checkout (test mode) — pay there with card 4242 4242 4242 4242. No real payment happens here.</div>
+    <div class="demo-note"><span class='ic i-flask' aria-hidden='true'></span> <b>Checkout demonstration only:</b> no payment, order, delivery, subscription, or email will be created. Do not enter real card details.</div>
     <div class="checkout-summary">
       ${cart.map(c=>`<div class="checkout-row"><span>${esc(c.name)} <small>· ${esc(c.variant||"")} × ${c.qty}</small></span><b>${money(c.price*c.qty)}</b></div>`).join("")}
       ${promo?`<div class="checkout-row checkout-discount"><span>WELCOME10</span><b>−${money(t.disc)}</b></div>`:""}
-      <div class="checkout-row checkout-total"><span>Due today</span><b>${money(t.total)}</b></div>
+      <div class="checkout-row checkout-total"><span>Demo total</span><b>${money(t.total)}</b></div>
     </div>
-    ${hasSub?`<p class="checkout-note">Then ${money(cart.filter(c=>c.type==="subscription").reduce((s,c)=>s+c.price*c.qty,0))}/month. Pause or cancel anytime from your account.</p>`:""}
+    
     <form id="payForm" class="checkout-form">
       ${identity}
-      <div class="field"><label for="payCardNum">Card (demo — use 4242 4242 4242 4242)</label><input id="payCardNum" inputmode="numeric" required placeholder="4242 4242 4242 4242" value="4242 4242 4242 4242"></div>
-      <div class="checkout-fields"><div class="field"><label for="payExpiry">Expiry</label><input id="payExpiry" required placeholder="12 / 28" value="12 / 28"></div><div class="field"><label for="payCvc">CVC</label><input id="payCvc" required placeholder="123" value="123"></div></div>
-      <button class="btn" style="width:100%" type="submit" id="payBtn">Pay ${money(t.total)}${hasSub?" & start my subscription":""}</button>
+      <button class="btn" style="width:100%" type="submit" id="payBtn">Complete demo checkout</button>
       <button class="btn ghost small checkout-keep" type="button" onclick="closeCheckout()">Keep browsing</button>
     </form>`;
   $("#payModal").classList.add("show");
   $("#payForm").onsubmit = e=>{
     e.preventDefault(); const b=$("#payBtn"); b.disabled=true; b.innerHTML="Processing… <span class='ic i-sprout' aria-hidden='true'></span>";
     setTimeout(()=>{
-      track("purchase", {value:t.total, items:cart.length});
+      track("demo_checkout_completed", {value:t.total, items:cart.length});
       const checkoutEmail = user?.email || $("#payEmail")?.value.trim() || "";
-      if (window.VerduraAuth) VerduraAuth.recordPurchase({ items: cart, email: checkoutEmail });
       const accountAction = user
-        ? `<a class="btn ghost" href="${ROOT}account.html">${hasSub ? "Manage subscription" : "View account"}</a>`
+        ? `<a class="btn ghost" href="${ROOT}account.html">View account</a>`
         : `<a class="btn ghost" href="${ROOT}shop.html">Continue shopping</a>`;
-      $("#payCard").innerHTML = `<div style="text-align:center;padding:16px 0"><p style="font-size:3.4rem;margin:0"><span class='ic i-party' aria-hidden='true'></span><span class='ic i-potplant' aria-hidden='true'></span></p><h3 style="font-size:1.8rem">Order confirmed</h3>
-      <p>Order <b>#VD-${Math.floor(1000+Math.random()*9000)}</b> confirmed (demo). A confirmation email would be sent to ${esc(checkoutEmail)}, and the first box would ship within 2–3 business days.</p>
-      <p style="color:var(--ink-soft)">Care information for your new plant is available in the Plant Library.</p>
+      $("#payCard").innerHTML = `<div style="text-align:center;padding:16px 0"><p style="font-size:3.4rem;margin:0"><span class='ic i-party' aria-hidden='true'></span><span class='ic i-potplant' aria-hidden='true'></span></p><h3 style="font-size:1.8rem">Demo complete</h3>
+      <p>This was a demonstration for ${esc(checkoutEmail)}. No payment was taken, no order was placed, and no email will be sent.</p>
+      <p style="color:var(--ink-soft)">Browse care information in the Plant Library.</p>
       <a class="btn" href="${ROOT}library.html">Browse the Plant Library</a> ${accountAction}</div>`;
       cart=[]; saveCart(); renderCart();
     }, 1100);
@@ -628,7 +607,7 @@ function initConsent(){
 /* ---------- Direct log in / log out (header) ---------- */
 function refreshAuthNav(){
   const iconBtn = document.getElementById("authIconBtn");
-  let sess = null; try { sess = JSON.parse(localStorage.getItem("vd_session") || "null"); } catch (_) {}
+  const sess = window.VerduraAuth?.currentUser?.() || null;
   if (iconBtn) {
     iconBtn.setAttribute("aria-label", sess ? "My account" : "Log in");
     iconBtn.title = sess ? "My account" : "Log in";
@@ -643,10 +622,13 @@ function openLoginModal(){
   setTimeout(()=> document.getElementById("dlEmail")?.focus(), 50);
 }
 function closeLoginModal(){ document.getElementById("loginModal")?.classList.remove("show"); }
-function doLogout(){
-  if (window.VerduraAuth) VerduraAuth.logout(); else localStorage.removeItem("vd_session");
-  refreshAuthNav(); toast("Logged out.");
-  if (location.pathname.endsWith("account.html")) location.href = ROOT + "login.html";
+async function doLogout(){
+  try {
+    if (!window.VerduraAuth) throw new Error("Account service is unavailable.");
+    await VerduraAuth.logout();
+    refreshAuthNav(); toast("Logged out.");
+    if (location.pathname.endsWith("account.html")) location.href = ROOT + "login.html";
+  } catch (error) { toast(error.message || "Unable to log out. Please try again."); }
 }
 window.refreshAuthNav = refreshAuthNav;
 window.openLoginModal = openLoginModal;

@@ -19,7 +19,9 @@ const CATALOG = {
 const FLAT_SHIPPING = 599;          // $5.99
 const FREE_THRESHOLD = 6000;        // free shipping over $60 (assumption: merchandise subtotal)
 
+const PRODUCTION_CHECKOUT_ENABLED = false; // Keep disabled until server auth and payments are fully implemented.
 module.exports = async (req, res) => {
+  if (!PRODUCTION_CHECKOUT_ENABLED) return res.status(503).json({ error: "Real checkout is not available in this test environment." });
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return res.status(501).json({ error: "Stripe is not configured (STRIPE_SECRET_KEY missing)" });

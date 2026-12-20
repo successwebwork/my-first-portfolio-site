@@ -1,4 +1,4 @@
-/* Isolated, opt-in authentication test. It does not modify storefront sessions or orders. */
+/* Isolated, opt-in authentication test. It shares the test authentication session with the main account flow; it does not create orders. */
 (() => {
   'use strict';
   const $ = (id) => document.getElementById(id);

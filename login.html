@@ -14,10 +14,10 @@
 <div class="wrap page-head">
   <span class="eyebrow">Account</span>
   <h1>Log in</h1>
-  <p class="lead">Manage your subscription, delivery address, and billing.</p>
+  <p class="lead">Log in to access your Verdura account.</p>
 </div>
 <section style="padding-top:16px"><div class="wrap auth-wrap">
-  <div class="demo-note"><b>Local simulation:</b> accounts are stored only in this browser to demonstrate the Level 2 account experience. Production would use a managed auth provider (Supabase/Clerk) and Stripe's Customer Portal. Please do not use a real password.</div>
+  <div class="demo-note"><b>Test environment:</b> accounts use Supabase. Checkout and subscription management are not connected yet.</div>
   <div class="form-card">
     <div class="ok-msg" id="alreadyIn" style="margin:0 0 16px">You are already logged in. <a href="account.html">Go to your account</a> or <a href="#" id="signOutInline">log out</a>.</div>
     <form id="loginForm">
@@ -31,14 +31,11 @@
     <div id="resetWrap" style="display:none">
       <form id="resetForm" style="border-top:1px solid var(--line);padding-top:16px">
         <div class="field"><label for="rsEmail">Account email</label><input id="rsEmail" type="email" required></div>
-        <div class="field"><label for="rsPass">New password (min. 8 characters)</label><input id="rsPass" type="password" required minlength="8"></div>
-        <button class="btn ghost small" type="submit">Reset password (simulation)</button>
-        <p style="font-size:.85rem;color:var(--ink-soft)">Production sends a secure reset link by email; this demo applies the new password directly.</p>
+        <button class="btn ghost small" type="submit">Send reset link</button>
+        <p style="font-size:.85rem;color:var(--ink-soft)">We will send a password reset link by email.</p>
       </form>
     </div>
     <hr style="border:none;border-top:1px solid var(--line);margin:24px 0">
-    <button class="btn ghost" id="seedDemoBtn" style="width:100%">Load demo account (Sprout subscriber)</button>
-    <p style="font-size:.88rem;color:var(--ink-soft);text-align:center">Demo credentials if logging in manually: <b>demo@verdura.co</b> / <b>demo1234</b></p>
     <p style="text-align:center;margin-bottom:0">New to Verdura? <a href="signup.html"><b>Sign up</b></a></p>
   </div>
 </div></section>

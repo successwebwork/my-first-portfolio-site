@@ -13,23 +13,14 @@
 <body>
 <section class="center"><div class="wrap" style="max-width:640px">
   <p style="font-size:3.6rem;margin:0"><span class='ic i-party' aria-hidden='true'></span><span class='ic i-potplant' aria-hidden='true'></span></p>
-  <h1>Order confirmed</h1>
-  <p class="lead">Payment confirmed. Your first Verdura box ships within 2–3 business days, and a receipt from Stripe is on its way to your inbox.</p>
-  <p style="color:var(--ink-soft)">While you wait, you can <a href="library.html">browse the Plant Library</a> for care information about your new plant.</p>
-  <p style="color:var(--ink-soft);font-size:.92rem">Manage, pause or cancel your subscription anytime via the link in your email receipts.</p>
-  <a class="btn" href="library.html">Explore the Plant Library</a>
+  <h1>Checkout return</h1>
+  <p class="lead">Payment verification and order processing are not connected in this test environment. No order is confirmed by visiting this page.</p>
+  <a class="btn" href="shop.html">Return to shop</a>
   <div id="accountCta" style="margin-top:22px"></div>
 </div></section>
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script src="accounts.js"></script>
-<script>
-  /* Purchase completed on Stripe — clear the local cart */
-  localStorage.removeItem("vd_cart");
-  document.addEventListener("DOMContentLoaded", () => {
-    const c = document.getElementById("cartCount"); if (c) c.textContent = "0";
-    if (window.track) track("purchase_completed", { session: new URLSearchParams(location.search).get("session_id") || "unknown" });
-  });
-</script>
+
 </body>
 </html>

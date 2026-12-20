@@ -1,5 +1,8 @@
 # Verdura — Deployment & Handover Runbook
 
+> **Important: earlier Vercel/Stripe instructions below are outdated for the current Netlify test build.** Main accounts use Supabase, checkout is demo-only and the Vercel checkout API is disabled. Read `ACCOUNTS.md` and `SUPABASE-SETUP.md`; Netlify functions, verified server-side auth, Stripe/webhooks and fulfillment remain unfinished. Do not take real payments yet.
+
+
 _Last updated: pre-launch (Stripe in TEST mode). Owner after handover: Verdura team._
 
 ## TL;DR deploy checklist

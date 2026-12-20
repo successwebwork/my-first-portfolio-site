@@ -5,9 +5,9 @@
 <link rel="stylesheet" href="styles.css">
 </head><body>
 <div class="wrap page-head"><span class="eyebrow">Testing only</span><h1>Supabase account test</h1>
-<p class="lead">Test real authentication and a private profile without changing the existing storefront account simulation.</p></div>
+<p class="lead">Test real authentication and a private profile in the test project.</p></div>
 <section style="padding-top:16px"><div class="wrap auth-wrap">
-<div class="demo-note"><b>Separate test environment.</b> This page uses your Supabase project. The regular Verdura login, dashboard and checkout are still simulations and are not connected to this account. No payments or orders are created here. Use a test email address; never use real customer data.</div>
+<div class="demo-note"><b>Separate test environment.</b> This page uses your Supabase project. The main Verdura login and profile now use the same test account. Checkout and subscription management are not connected, and no payments or orders are created here. Use a test email address; never use real customer data.</div>
 <div class="form-card">
   <p id="sb-status" role="status" aria-live="polite">Loading account service…</p>
   <div id="sb-auth" hidden>
@@ -34,5 +34,4 @@
   </div>
 </div><p><a href="index.html">Back to Verdura</a></p></div></section>
 <script src="supabase-config.js"></script><script src="supabase-sdk.js"></script><script src="supabase-test.js"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6cca40a9c5f0fdb',t:'MTc5Nzc0ODY3MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6cca40a9c5f0fdb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body></html>
